@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>児童手当 受給額計算（ベータ版）</title>
+<meta name="description" content="子どもの生年月日から、1972年の制度開始以降に受け取れた児童手当・子ども手当（標準額）を年度別・子ども別に試算します。入力内容は外部に送信しません。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="児童手当 受給額計算（ベータ版）">
+<meta property="og:title" content="児童手当、これまでいくら受け取れたか（ベータ版）">
+<meta property="og:description" content="生年月日を入れるだけで、1972年以降の児童手当・子ども手当（標準額）を年度別に試算。制度改正をすべて反映し、入力内容は外部に送信しません。">
+<meta property="og:url" content="https://muu003.github.io/jidouteate-calculator/">
+<meta property="og:image" content="https://muu003.github.io/jidouteate-calculator/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section class="band"><div class="wrap top">
+ <div>
+  <p class="beta"><b>ベータ版</b><span>計算結果の誤りに気づいたら、<a href="https://github.com/muu003/jidouteate-calculator/issues">GitHubのIssues</a>で教えてください（実際の生年月日は書かないでください）。</span></p>
+  <h1>児童手当、これまでいくら受け取れたか</h1>
+  <p class="lead mut">子どもの生年月日を入れると、1972年1月の制度開始から<span id="range">今月分まで</span>に受け取れた児童手当・子ども手当を、<strong>年度ごと・子どもごと</strong>に試算します。</p>
+  <div id="kids"></div>
+  <div class="actions"><button class="add" id="add" type="button">＋ 子どもを追加</button><button id="copy" type="button">結果をコピー（TSV）</button><span id="msg" class="mut" role="status" style="font-size:14px"></span></div>
+  <textarea id="tsv" readonly aria-label="コピー用の結果（TSV）"></textarea>
+  <p class="privacy mut">入力した生年月日は、この端末のブラウザーの中だけで計算に使います。外部への送信や保存はしません。</p>
+ </div>
+ <div class="res" aria-live="polite">
+  <div class="lbl">世帯の受給総額（標準額）</div>
+  <div class="big num" id="total">—</div>
+  <ul class="per" id="per"></ul>
+  <div class="asof" id="asof">制度データを読み込んでいます…</div>
+  <div id="notice"></div>
+ </div>
+</div></section>
+
+<section class="band ledger"><div class="wrap">
+ <h2>年度別の受給額</h2>
+ <p class="mut" style="margin:0 0 16px;font-size:14px">年度は4月分〜翌年3月分です。行を選ぶと、その年度の月別の計算明細が出ます。</p>
+ <div class="scroll"><table id="tbl"></table></div>
+ <div id="detail"></div>
+</div></section>
+
+<section class="band"><div class="wrap hist">
+ <div>
+  <h2>計算に使った制度の区切り</h2>
+  <p class="mut" style="font-size:14px;margin:0 0 10px">標準の月額が変わった時点だけを並べています。</p>
+  <ul class="tl" id="tl"></ul>
+ </div>
+ <div>
+  <h2>前提と注意</h2>
+  <ul class="notes">
+   <li>所得制限・特例給付（月5,000円）・旧制度の低所得世帯への加算は考慮せず、<strong>所得制限の範囲内で受け取れた標準の月額</strong>で計算しています。</li>
+   <li>手続きは期限内に行い、出生の翌月分から受け取った前提です。臨時給付金・自治体独自の手当・出産育児一時金は含みません。将来の受給見込額も含みません。</li>
+   <li>年齢は法律上の年齢到達日（誕生日の前日）で判定しています。4月1日生まれは前の学年、1日生まれは誕生月から次の年齢区分になります。</li>
+   <li>第何子かは「生まれた順」ではなく、各月に数えの対象になる兄姉の中での順番です。数えの対象は、1995年3月分までは18歳未満、1995年4月分からは18歳の年度末まで、2024年10月分からは22歳の年度末まで（大学生年代は親が経済的に負担している場合のみ）です。上の子が対象から外れると、下の子の順位が上がって額が減ることがあります。</li>
+   <li>「大学生年代も親が経済的に負担している」のチェックは、大学に進学したかどうかではなく、親が経済的に負担していたかどうかで選んでください。2024年10月分以降の第3子以降の判定にだけ使います。</li>
+   <li>実際の受給額を保証するものではありません。</li>
+  </ul>
+  <h3 style="font-size:17px;margin:18px 0 6px">主な出典</h3>
+  <ul class="src">
+   <li><a href="https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/06519710527073.htm">児童手当法（昭和46年法律第73号）制定時の条文</a>（衆議院）</li>
+   <li><a href="https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/10219850625074.htm">児童手当法の一部を改正する法律（昭和60年法律第74号）</a>（衆議院）</li>
+   <li><a href="https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/12019910502054.htm">児童手当法の一部を改正する法律（平成3年法律第54号）</a>（衆議院）</li>
+   <li><a href="https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/12919940331018.htm">児童手当法の一部を改正する法律（平成6年法律第18号）</a>（衆議院）</li>
+   <li><a href="https://www.mhlw.go.jp/za/0825/c05/pdf/21010707.pdf">平成21年版厚生労働白書 資料編「児童手当制度と支給状況」</a>（厚生労働省）</li>
+   <li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb8184&amp;dataType=1&amp;pageNo=1">児童手当法の一部を改正する法律等の施行について（平成24年3月31日）</a>（厚生労働省）</li>
+   <li><a href="https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/">児童手当制度のご案内</a>（こども家庭庁）</li>
+  </ul>
+  <p class="src" style="padding:0">すべての出典は<a href="https://github.com/muu003/jidouteate-calculator/blob/main/SOURCES.md">出典資料一覧</a>、計算の詳しい仕様は<a href="https://github.com/muu003/jidouteate-calculator/blob/main/SPECIFICATION.md">計算仕様</a>に載せています。</p>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap" id="foot">制度データ：読み込み中</div></footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

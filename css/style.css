@@ -1,0 +1,71 @@
+/* 児童手当 受給額計算 スタイル（スマートフォン・ダークモード対応。フォントは端末のものを使い、外部から読み込まない） */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e4ecec);--mut:light-dark(#5b6268,#9aa8aa);--rule:light-dark(#dfe3e5,#24323a);--ac:light-dark(#0b5d63,#5ec4c9);--on-ac:light-dark(#fff,#0d1416);--pane:light-dark(#f3f6f6,#132024);--warn:light-dark(#8a5a00,#e3b45c);--c1:light-dark(#0b5d63,#5ec4c9);--c2:light-dark(#6f9ea1,#2f8a8f);--c3:light-dark(#b9a36a,#c9b072);--c4:light-dark(#8c5a6b,#c98aa0);--c5:light-dark(#4a5a8c,#8fa0d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+a{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 入力と総額 */
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+h1{font-size:clamp(26px,4vw,42px);margin-bottom:10px}
+.beta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 14px;font-size:13px;color:var(--mut)}
+.beta b{flex:none;font-size:12px;font-weight:700;color:var(--on-ac);background:var(--ac);border-radius:4px;padding:2px 8px}
+.lead{max-width:60ch;margin:0 0 20px}
+.kid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.sw{width:14px;height:14px;border-radius:3px}
+.kid label{font-size:14px}
+input[type=date]{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px;width:100%;max-width:220px}
+.chk{grid-column:2/4;display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mut);cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ac)}
+.err{grid-column:2/4;color:var(--warn);font-size:13px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,tr:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.add{border-color:var(--ac);color:var(--ac);font-weight:500}
+.del{border:0;color:var(--mut);padding:8px 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.res{background:var(--ac);color:var(--on-ac);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.res .lbl{font-size:15px;opacity:.85}
+.big{font-size:clamp(38px,7vw,64px);font-weight:700;line-height:1.05;margin:6px 0 14px}
+.per{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.per li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent);font-size:15px}
+.asof{font-size:13px;opacity:.9;margin-top:12px}
+.notice{font-size:13px;margin-top:10px;padding:8px 10px;border-radius:6px;background:color-mix(in srgb,var(--on-ac) 14%,transparent)}
+.privacy{font-size:13px;margin:14px 0 0}
+#tsv{width:100%;min-height:120px;margin-top:10px;font:13px/1.5 ui-monospace,monospace;display:none}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+
+/* 年度別の台帳 */
+.ledger{background:var(--pane)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right}
+th{font-weight:500;color:var(--mut);font-size:13px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+#tbl tbody tr{cursor:pointer}#tbl tbody tr:hover{background:color-mix(in srgb,var(--ac) 8%,transparent)}
+#tbl tbody tr.on{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.barc{width:34%;min-width:120px}
+.bar{display:flex;height:14px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.empty{padding:28px 0;color:var(--mut);text-align:left}
+#detail{margin-top:24px}
+#detail h3{font-size:18px;margin:0 0 8px}
+.lab{text-align:left;font-size:13px;color:var(--mut);min-width:14em}
+.unk{color:var(--warn)}
+@media(max-width:600px){.barc{display:none}table{font-size:13px}th,td{padding:7px 6px}}
+
+/* 制度の区切り・前提 */
+.hist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tl b{font-weight:500;color:var(--ac)}
+.tl small{display:block;color:var(--mut);font-size:13px}
+.notes{font-size:14px;color:var(--mut);padding-left:1.2em}.notes li{margin-bottom:8px}
+.src{font-size:13px;color:var(--mut);padding-left:1.2em}.src li{margin-bottom:4px}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--rule)}
+@media(max-width:760px){.hist{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}

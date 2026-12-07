@@ -1,0 +1,1666 @@
+{
+  "schema_version": "0.3.1",
+  "as_of": "2026-12-07",
+  "country": "JP",
+  "currency": "JPY",
+  "scope": "全国共通の児童手当・子ども手当・旧同額特例給付・旧低所得加算。臨時給付・自治体独自給付は対象外。",
+  "status": "beta",
+  "limitations": [
+    "所得限度額・控除・扶養人数の全年度表は未収録（標準額の計算には使わない）。",
+    "1978年10月〜1986年5月の低所得世帯への加算は、1981年の通知と2003年の公的資料で確認（標準額の計算には使わない）。",
+    "1972年以降の通常の養育世帯が対象。就学猶予・特殊な監護状況・国籍や居住の要件の改正・施設入所・申請の遅れ等は扱わない。",
+    "臨時給付・自治体独自の給付・出産育児一時金等は対象外。実際の受給額を保証しない。",
+    "2026年12月時点の制度を収録。提案段階の制度（第3子以降への給付拡充案など）は含まない。"
+  ],
+  "evaluation": {
+    "rule_matching": "first_match",
+    "unmatched_amount_yen": null,
+    "empty_rules_amount_yen": null,
+    "outside_coverage_amount_yen": null,
+    "result_statuses": {
+      "eligible": "支給対象・確定した月額",
+      "ineligible": "支給対象外と確認できた場合のみ0",
+      "unknown": "必要条件や資料が不足した場合null"
+    },
+    "unknown_or_needs_review": "return_unknown_even_in_approximation_if_uncertainty_affects_result",
+    "unmatched_policy": "期間のunmatched_amount_yenが0で、必要な順位・年齢・監護等が確定し、通常世帯の支給対象外と判定できる場合のみ0。それ以外はnull。",
+    "standard_amount_mode": "所得制限内・適時申請を明示的に仮定した制度上の試算。所得や低所得加算の不明を実受給額0としない。",
+    "actual_amount_mode": "所得区分、職業、低所得加算条件等が不明で結果が変わる場合null。",
+    "birth_order": "各月に受給者の監護・生計要件を満たす算定対象者を年齢降順に数える。単なる生涯出生順位ではない。",
+    "school_year_end": "法定の年齢到達日（誕生日の前日）以後最初の3月31日を含む。4月1日生まれは前年学年に属する。",
+    "age_under": "支給対象の3・4・5歳区分は月初生まれなら所定年齢の誕生日月から新年齢区分、それ以外は誕生日月の翌月から新年齢区分。兄姉の旧18歳未満算定は個別の年齢到達と減額規定を確認すること。",
+    "birth_month": "標準試算は出生翌月開始。出生月に生まれた兄弟の算定順位への影響は認定・改定規則に従う。",
+    "total_policy": "unknown月が1つでもあると確定累計はnull。既知月の小計を別フィールドで示す。",
+    "candidate_count_policy": "count_eligibility=nullでcount_candidatesがある場合は両候補で支給額を計算し、一致する場合に限り標準額を返す。不一致又は必要入力不足はunknown/null。期間のunmatched_amount_yen=nullの場合でも、支給年齢外など独立した根拠で対象外が確定すれば0とできる。",
+    "low_income_override_policy": "標準額モードは加算なしを仮定。実受給額モードで通常給付対象者の市町村民税所得割の有無が不明で金額が変わるときはunknown/null。",
+    "calculable_through_policy": "coverage.calculable_through_month（2027-03）までは最新期間の規則で計算する。画面はブラウザーの現在月とこの月の早いほうまでを集計し、それより後の月は計算しない（エンジン単体で範囲外を計算した場合はnull）。データ更新時に延長する。"
+  },
+  "periods": [
+    {
+      "from_month": "1972-01",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "birth_date_on_or_after",
+            "date": "1967-01-02"
+          },
+          "monthly_yen": 3000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_no_special",
+      "source_ids": [
+        "launch",
+        "history",
+        "whitepaper2009",
+        "law1971"
+      ],
+      "until_month_exclusive": "1973-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（第3子以降・経過措置1年目）",
+      "change": "制度開始（第3子以降。経過措置で昭和42年1月2日以後生まれが対象）"
+    },
+    {
+      "from_month": "1973-04",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "birth_date_on_or_after",
+            "date": "1963-04-02"
+          },
+          "monthly_yen": 3000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_no_special",
+      "source_ids": [
+        "launch",
+        "history",
+        "whitepaper2009",
+        "law1971"
+      ],
+      "until_month_exclusive": "1974-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（第3子以降・経過措置2年目）",
+      "change": "経過措置2年目（昭和38年4月2日以後生まれが対象）"
+    },
+    {
+      "from_month": "1974-04",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 3000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_no_special",
+      "source_ids": [
+        "launch",
+        "history",
+        "whitepaper2009",
+        "law1971"
+      ],
+      "until_month_exclusive": "1974-10",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（第3子以降・義務教育終了前、月額3,000円）",
+      "change": "第3子以降・義務教育終了前まで（完全実施）"
+    },
+    {
+      "from_month": "1974-10",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 4000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_no_special",
+      "source_ids": [
+        "history",
+        "whitepaper2009",
+        "law1971",
+        "1975_notice"
+      ],
+      "until_month_exclusive": "1975-10",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（第3子以降・義務教育終了前、月額4,000円）",
+      "change": "月額4,000円に増額"
+    },
+    {
+      "from_month": "1975-10",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_no_special",
+      "source_ids": [
+        "history",
+        "whitepaper2009",
+        "law1971",
+        "1975_notice"
+      ],
+      "until_month_exclusive": "1978-10",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（第3子以降・義務教育終了前、月額5,000円）",
+      "change": "月額5,000円に増額"
+    },
+    {
+      "from_month": "1978-10",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_no_special",
+      "source_ids": [
+        "history",
+        "whitepaper2009",
+        "law1971",
+        "1975_notice",
+        "1978_low_income",
+        "1981_low_income",
+        "2003_history"
+      ],
+      "until_month_exclusive": "1979-10",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "amount_overrides": [
+        {
+          "condition": "municipal_resident_tax_income_levy_is_zero",
+          "tax_year_basis": "income_year_for_benefit_month",
+          "replace_monthly_yen": 6000,
+          "applies_to": "eligible_child_regular_benefit_only",
+          "source_ids": [
+            "1978_low_income",
+            "1981_low_income",
+            "2003_history"
+          ]
+        }
+      ],
+      "label": "児童手当（第3子以降・義務教育終了前、月額5,000円）",
+      "change": "低所得世帯への加算を創設（標準額は変更なし）"
+    },
+    {
+      "from_month": "1979-10",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_no_special",
+      "source_ids": [
+        "history",
+        "whitepaper2009",
+        "law1971",
+        "1975_notice",
+        "1978_low_income",
+        "1981_low_income",
+        "2003_history"
+      ],
+      "until_month_exclusive": "1981-10",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "amount_overrides": [
+        {
+          "condition": "municipal_resident_tax_income_levy_is_zero",
+          "tax_year_basis": "income_year_for_benefit_month",
+          "replace_monthly_yen": 6500,
+          "applies_to": "eligible_child_regular_benefit_only",
+          "source_ids": [
+            "1978_low_income",
+            "1981_low_income",
+            "2003_history"
+          ]
+        }
+      ],
+      "label": "児童手当（第3子以降・義務教育終了前、月額5,000円）",
+      "change": "低所得世帯への加算を改定（標準額は変更なし）"
+    },
+    {
+      "from_month": "1981-10",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_no_special",
+      "source_ids": [
+        "history",
+        "whitepaper2009",
+        "law1971",
+        "1975_notice",
+        "1978_low_income",
+        "1981_low_income",
+        "2003_history"
+      ],
+      "until_month_exclusive": "1982-06",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "amount_overrides": [
+        {
+          "condition": "municipal_resident_tax_income_levy_is_zero",
+          "tax_year_basis": "income_year_for_benefit_month",
+          "replace_monthly_yen": 7000,
+          "applies_to": "eligible_child_regular_benefit_only",
+          "source_ids": [
+            "1978_low_income",
+            "1981_low_income",
+            "2003_history"
+          ]
+        }
+      ],
+      "label": "児童手当（第3子以降・義務教育終了前、月額5,000円）",
+      "change": "低所得世帯への加算を改定（標準額は変更なし）"
+    },
+    {
+      "from_month": "1982-06",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "history",
+        "whitepaper2009",
+        "law1971",
+        "1975_notice",
+        "1982_special",
+        "1978_low_income",
+        "1981_low_income",
+        "2003_history"
+      ],
+      "until_month_exclusive": "1985-06",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "amount_overrides": [
+        {
+          "condition": "municipal_resident_tax_income_levy_is_zero",
+          "tax_year_basis": "income_year_for_benefit_month",
+          "replace_monthly_yen": 7000,
+          "applies_to": "eligible_child_regular_benefit_only",
+          "source_ids": [
+            "1978_low_income",
+            "1981_low_income",
+            "2003_history"
+          ]
+        }
+      ],
+      "label": "児童手当（第3子以降・義務教育終了前、月額5,000円）",
+      "change": "被用者等の特例給付を創設（標準額は変更なし）"
+    },
+    {
+      "from_month": "1985-06",
+      "rules": [
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "history",
+        "whitepaper2009",
+        "law1971",
+        "1975_notice",
+        "1982_special",
+        "1985_special",
+        "1978_low_income",
+        "1981_low_income",
+        "2003_history"
+      ],
+      "until_month_exclusive": "1986-06",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "amount_overrides": [
+        {
+          "condition": "municipal_resident_tax_income_levy_is_zero",
+          "tax_year_basis": "income_year_for_benefit_month",
+          "replace_monthly_yen": 7000,
+          "applies_to": "eligible_child_regular_benefit_only",
+          "source_ids": [
+            "1978_low_income",
+            "1981_low_income",
+            "2003_history"
+          ]
+        }
+      ],
+      "label": "児童手当（第3子以降・義務教育終了前、月額5,000円）",
+      "change": "特例給付の改定（標準額は変更なし）"
+    },
+    {
+      "from_month": "1986-06",
+      "rules": [
+        {
+          "birth_order_min": 2,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "birth_date_on_or_after",
+            "date": "1984-06-02"
+          },
+          "monthly_yen": 2500
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "1986",
+        "1987",
+        "whitepaper2009",
+        "law1971",
+        "1985_law",
+        "1982_special"
+      ],
+      "until_month_exclusive": "1987-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（第2子以降へ拡大・経過措置1年目）",
+      "change": "第2子へ拡大・就学前に重点化（経過措置1年目）"
+    },
+    {
+      "from_month": "1987-04",
+      "rules": [
+        {
+          "birth_order_min": 2,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "birth_date_on_or_after",
+            "date": "1983-04-02"
+          },
+          "monthly_yen": 2500
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "birth_date_on_or_after",
+            "date": "1978-04-02"
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "1987",
+        "whitepaper2009",
+        "law1971",
+        "1985_law",
+        "1982_special"
+      ],
+      "until_month_exclusive": "1988-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（第2子以降へ拡大・経過措置2年目）",
+      "change": "経過措置2年目"
+    },
+    {
+      "from_month": "1988-04",
+      "rules": [
+        {
+          "birth_order_min": 2,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 6
+          },
+          "monthly_yen": 2500
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 6
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "1988",
+        "1986",
+        "whitepaper2009",
+        "law1971",
+        "1985_law",
+        "1982_special"
+      ],
+      "until_month_exclusive": "1991-06",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（第2子以降・義務教育就学前）",
+      "change": "第2子以降・義務教育就学前まで（完全実施）"
+    },
+    {
+      "from_month": "1991-06",
+      "rules": [
+        {
+          "birth_order_min": 2,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 6
+          },
+          "monthly_yen": 2500
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 6
+          },
+          "monthly_yen": 5000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "1988",
+        "1986",
+        "whitepaper2009",
+        "law1971",
+        "1985_law",
+        "1982_special",
+        "1991_notice"
+      ],
+      "until_month_exclusive": "1992-01",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（第2子以降・義務教育就学前）",
+      "change": "特例給付等の改定（標準額は変更なし）"
+    },
+    {
+      "from_month": "1992-01",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 1,
+          "eligibility": {
+            "kind": "birth_date_on_or_after",
+            "date": "1991-01-02"
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 2,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 5
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 5
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "1992",
+        "whitepaper2009",
+        "law1971",
+        "1985_law",
+        "1991_notice",
+        "1982_special"
+      ],
+      "until_month_exclusive": "1993-01",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "legal_basis": "平成3年法律第54号附則第2条第1項、第5条",
+      "allocation_note": "法定の世帯合計額を通常の養育世帯について子別に配分したルール。第1子は固定生年月日条件、第2子以降は年齢条件。",
+      "label": "児童手当（第1子へ拡大・経過措置1年目）",
+      "change": "第1子へ拡大・3歳未満に重点化（経過措置1年目）"
+    },
+    {
+      "from_month": "1993-01",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 1,
+          "eligibility": {
+            "kind": "birth_date_on_or_after",
+            "date": "1991-01-02"
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 2,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 4
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 4
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "1992",
+        "whitepaper2009",
+        "law1971",
+        "1985_law",
+        "1991_notice",
+        "1982_special"
+      ],
+      "until_month_exclusive": "1994-01",
+      "calculation_status": "standard_amount_only",
+      "count_status": "supported_by_original_law_and_1985_1991_amendments",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "legal_basis": "平成3年法律第54号附則第2条第2項、第5条",
+      "allocation_note": "法定の世帯合計額を通常の養育世帯について子別に配分したルール。第1子は固定生年月日条件、第2子以降は年齢条件。",
+      "label": "児童手当（第1子へ拡大・経過措置2年目）",
+      "change": "経過措置2年目"
+    },
+    {
+      "from_month": "1994-01",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "age_under",
+        "age": 18,
+        "basis": "ordinary_age_attainment_not_school_year",
+        "requires_care_and_household_relationship": true
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "1992",
+        "history",
+        "whitepaper2009",
+        "1991_notice",
+        "1982_special",
+        "1985_law",
+        "2004_annual",
+        "1994_law"
+      ],
+      "until_month_exclusive": "1995-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_by_1994_amendment",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（3歳未満。兄姉は18歳未満で数える）",
+      "change": "第1子以降・3歳未満（完全実施）"
+    },
+    {
+      "from_month": "1995-04",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "1992",
+        "history",
+        "whitepaper2009",
+        "1991_notice",
+        "1982_special",
+        "1985_law",
+        "2004_annual",
+        "1994_law"
+      ],
+      "until_month_exclusive": "2000-06",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_by_1994_amendment",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "legal_basis": "平成6年法律第18号（第3条第1項「十八歳に満たない」→「十八歳に達する日以後の最初の三月三十一日までの間にある」、平成7年4月1日施行）",
+      "income_note": "所得制限（第5条第1項）への新定義の適用は平成7年6月分以降（同法附則第2条）。標準額モードには影響しない。",
+      "label": "児童手当（3歳未満。兄姉は18歳の年度末まで数える）",
+      "change": "兄姉の数え方を18歳の年度末までに変更"
+    },
+    {
+      "from_month": "2000-06",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 6
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 6
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "2000",
+        "whitepaper2009",
+        "1992",
+        "1991_notice",
+        "2004",
+        "ipss_history",
+        "1982_special",
+        "1985_law",
+        "1994_law"
+      ],
+      "until_month_exclusive": "2001-06",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_by_1994_amendment",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "legal_benefit_categories": {
+        "under_3": {
+          "ordinary": "児童手当",
+          "employee_special": "法附則第6条特例給付"
+        },
+        "age_3_and_above": {
+          "ordinary": "年齢拡大に係る特例給付",
+          "employee_special": "年齢拡大に係る被用者等特例給付"
+        }
+      },
+      "label": "児童手当（義務教育就学前まで）",
+      "change": "義務教育就学前まで拡大"
+    },
+    {
+      "from_month": "2001-06",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 6
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 6
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "2000",
+        "whitepaper2009",
+        "1992",
+        "1991_notice",
+        "2004",
+        "ipss_history",
+        "1982_special",
+        "1985_law",
+        "2001_income",
+        "1994_law"
+      ],
+      "until_month_exclusive": "2004-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_by_1994_amendment",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "legal_benefit_categories": {
+        "under_3": {
+          "ordinary": "児童手当",
+          "employee_special": "法附則第6条特例給付"
+        },
+        "age_3_and_above": {
+          "ordinary": "年齢拡大に係る特例給付",
+          "employee_special": "年齢拡大に係る被用者等特例給付"
+        }
+      },
+      "change_note": "所得制限緩和（支給月額は変更なし）",
+      "label": "児童手当（義務教育就学前まで）",
+      "change": "所得制限の緩和（標準額は変更なし）"
+    },
+    {
+      "from_month": "2004-04",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 9
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 9
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "2004",
+        "whitepaper2009",
+        "1992",
+        "1991_notice",
+        "ipss_history",
+        "1982_special",
+        "1985_law",
+        "2004_law",
+        "1994_law"
+      ],
+      "until_month_exclusive": "2006-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_by_1994_amendment",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "legal_benefit_categories": {
+        "under_3": {
+          "ordinary": "児童手当",
+          "employee_special": "法附則第6条特例給付"
+        },
+        "age_3_and_above": {
+          "ordinary": "年齢拡大に係る特例給付",
+          "employee_special": "年齢拡大に係る被用者等特例給付"
+        }
+      },
+      "label": "児童手当（小学3年修了前まで）",
+      "change": "小学校第3学年修了前まで拡大"
+    },
+    {
+      "from_month": "2006-04",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 12
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 12
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "2006",
+        "whitepaper2009",
+        "1992",
+        "1991_notice",
+        "2004",
+        "ipss_history",
+        "1982_special",
+        "1985_law",
+        "2004_law",
+        "income_decree",
+        "2006_notice",
+        "1994_law"
+      ],
+      "until_month_exclusive": "2006-06",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_by_1994_amendment",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "legal_benefit_categories": {
+        "under_3": {
+          "ordinary": "児童手当",
+          "employee_special": "法附則第6条特例給付"
+        },
+        "age_3_and_above": {
+          "ordinary": "年齢拡大に係る特例給付",
+          "employee_special": "年齢拡大に係る被用者等特例給付"
+        }
+      },
+      "change_note": "対象年齢拡大。所得制限の一般的な新基準は2006年6月分から。4〜5月分の経過特例があり、実受給額の所得判定は未実装。",
+      "label": "児童手当（小学校修了前まで）",
+      "change": "小学校修了前まで拡大"
+    },
+    {
+      "from_month": "2006-06",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 12
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 12
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "2006",
+        "whitepaper2009",
+        "1992",
+        "1991_notice",
+        "2004",
+        "ipss_history",
+        "1982_special",
+        "1985_law",
+        "2004_law",
+        "income_decree",
+        "2006_notice",
+        "1994_law"
+      ],
+      "until_month_exclusive": "2007-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_by_1994_amendment",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "legal_benefit_categories": {
+        "under_3": {
+          "ordinary": "児童手当",
+          "employee_special": "法附則第6条特例給付"
+        },
+        "age_3_and_above": {
+          "ordinary": "年齢拡大に係る特例給付",
+          "employee_special": "年齢拡大に係る被用者等特例給付"
+        }
+      },
+      "change_note": "所得制限緩和（支給月額は変更なし）",
+      "label": "児童手当（小学校修了前まで）",
+      "change": "所得制限の緩和（標準額は変更なし）"
+    },
+    {
+      "from_month": "2007-04",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 10000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 5000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "restricted_employee_same_amount_special",
+      "source_ids": [
+        "history",
+        "whitepaper2009",
+        "1992",
+        "1991_notice",
+        "2004",
+        "ipss_history",
+        "2007_law_record",
+        "1982_special",
+        "1985_law",
+        "2004_law",
+        "2007_law",
+        "old_law_2010",
+        "1994_law"
+      ],
+      "until_month_exclusive": "2010-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_by_1994_amendment",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "legal_benefit_categories": {
+        "under_3": {
+          "ordinary": "児童手当",
+          "employee_special": "法附則第6条特例給付"
+        },
+        "age_3_and_above": {
+          "ordinary": "年齢拡大に係る特例給付",
+          "employee_special": "年齢拡大に係る被用者等特例給付"
+        }
+      },
+      "label": "児童手当（小学校修了前まで・乳幼児加算）",
+      "change": "乳幼児加算（3歳未満は一律1万円）"
+    },
+    {
+      "from_month": "2010-04",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 15
+          },
+          "monthly_yen": 13000
+        }
+      ],
+      "count_eligibility": null,
+      "income_policy": "none",
+      "source_ids": [
+        "2010_law"
+      ],
+      "until_month_exclusive": "2011-10",
+      "calculation_status": "standard_amount_only",
+      "count_status": "not_required",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "子ども手当（中学校修了前・一律13,000円）",
+      "change": "子ども手当（中学校修了前・一律13,000円）"
+    },
+    {
+      "from_month": "2011-10",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 15000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 10000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 15000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_age_band",
+            "after_age": 12,
+            "through_age": 15
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "none",
+      "source_ids": [
+        "2011_law",
+        "2011_notice"
+      ],
+      "until_month_exclusive": "2012-04",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_standard",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "子ども手当（特別措置法）",
+      "change": "子ども手当特別措置法"
+    },
+    {
+      "from_month": "2012-04",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 15000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 10000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 15000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_age_band",
+            "after_age": 12,
+            "through_age": 15
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "none",
+      "source_ids": [
+        "2012_notice"
+      ],
+      "until_month_exclusive": "2012-06",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_standard",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（中学校修了前）",
+      "change": "児童手当に移行（額は変更なし）"
+    },
+    {
+      "from_month": "2012-06",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 15000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 10000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 15000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_age_band",
+            "after_age": 12,
+            "through_age": 15
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "restricted_special_5000",
+      "source_ids": [
+        "2012_notice"
+      ],
+      "until_month_exclusive": "2022-06",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_standard",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（中学校修了前）",
+      "change": "所得制限の導入（標準額は変更なし）"
+    },
+    {
+      "from_month": "2022-06",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 15000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 10000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 12
+          },
+          "monthly_yen": 15000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_age_band",
+            "after_age": 12,
+            "through_age": 15
+          },
+          "monthly_yen": 10000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 18
+      },
+      "income_policy": "restricted_special_5000_upper_limit_zero",
+      "source_ids": [
+        "2022_law"
+      ],
+      "until_month_exclusive": "2024-10",
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_standard",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（中学校修了前）",
+      "change": "特例給付に所得上限（標準額は変更なし）"
+    },
+    {
+      "from_month": "2024-10",
+      "rules": [
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_under",
+            "age": 3
+          },
+          "monthly_yen": 15000
+        },
+        {
+          "birth_order_min": 1,
+          "birth_order_max": 2,
+          "eligibility": {
+            "kind": "age_band_to_school_year_end",
+            "min_age": 3,
+            "max_school_year_age": 18
+          },
+          "monthly_yen": 10000
+        },
+        {
+          "birth_order_min": 3,
+          "birth_order_max": null,
+          "eligibility": {
+            "kind": "school_year_end",
+            "age": 18
+          },
+          "monthly_yen": 30000
+        }
+      ],
+      "count_eligibility": {
+        "kind": "school_year_end",
+        "age": 22,
+        "requires_economic_support": true,
+        "economic_support_applies_after_school_year_age": 18,
+        "requires_care_equivalent_after_school_year_age": 18
+      },
+      "income_policy": "none",
+      "source_ids": [
+        "current",
+        "2024_law",
+        "2024_reform"
+      ],
+      "until_month_exclusive": null,
+      "calculation_status": "standard_amount_only",
+      "count_status": "verified_standard",
+      "amount_status": "verified_standard_amount",
+      "unmatched_amount_yen": 0,
+      "label": "児童手当（高校生年代まで・第3子以降3万円）",
+      "change": "所得制限撤廃・高校生年代まで延長・第3子以降3万円"
+    }
+  ],
+  "sources": {
+    "launch": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta9250&dataType=1&pageNo=1",
+    "history": "https://www.mhlw.go.jp/shingi/2008/04/dl/s0409-6c.pdf#page=2",
+    "1986": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta9257&dataType=1&pageNo=1",
+    "1987": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta1731&dataType=1&pageNo=1",
+    "1988": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta1733&dataType=1&pageNo=1",
+    "1992": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/12019910502054.htm",
+    "2000": "https://www.mhlw.go.jp/wp/seisaku/jigyou/06monitoring/dl/06-05-03.pdf#page=1",
+    "2004": "https://www.mhlw.go.jp/topics/2004/06/tp0622-1.html",
+    "2006": "https://www.mhlw.go.jp/topics/2006/03/tp0331-7.html",
+    "current": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/",
+    "law1971": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/06519710527073.htm",
+    "whitepaper2009": "https://www.mhlw.go.jp/za/0825/c05/pdf/21010707.pdf",
+    "1975_notice": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta1703&dataType=1&pageNo=1",
+    "1978_low_income": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta1705&dataType=1&pageNo=1",
+    "1981_low_income": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta9276&dataType=1&pageNo=1",
+    "2003_history": "https://www.wam.go.jp/gyoseiShiryou-files/documents/2003/18347/siryou4_2.pdf",
+    "1982_special": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta1712&dataType=1&pageNo=1",
+    "1985_special": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta1720&dataType=1&pageNo=1",
+    "1985_law": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/10219850625074.htm",
+    "1991_notice": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta9263&dataType=1&pageNo=1",
+    "2001_income": "https://www.mhlw.go.jp/wp/yosan/yosan/bunsyo/01/bunsyo2.html",
+    "2004_law": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/15920040618108.htm",
+    "2010_law": "https://www.mhlw.go.jp/web/t_doc?dataId=82ab1277&dataType=0&pageNo=1",
+    "2011_law": "https://www.mhlw.go.jp/web/t_doc?dataId=82ab2296&dataType=0&pageNo=1",
+    "2011_notice": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7727&dataType=1&pageNo=1",
+    "2012_notice": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb8184&dataType=1&pageNo=1",
+    "2022_law": "https://laws.e-gov.go.jp/document?lawid=346AC0000000073_20220617_504AC0000000068",
+    "2024_law": "https://laws.e-gov.go.jp/law/346AC0000000073?occasion_date=20260123",
+    "2024_reform": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen",
+    "income_decree": "https://www.mhlw.go.jp/web/t_doc?dataId=82076000",
+    "ipss_history": "https://www.ipss.go.jp/publication/j/shiryou/no.13/data/kaidai/14.html",
+    "2007_law_record": "https://www.shugiin.go.jp/Internet/itdb_iinkai.nsf/html/gianrireki/166_166_kakuho_24.htm",
+    "2004_annual": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/b4f67642-741a-4a57-9ae8-1426808f3bc6/627469b2/20230929_policies_kokoseido_jidouteate_nenpou_127.pdf",
+    "2007_law": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/16620070331026.htm",
+    "2006_notice": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb3178&dataType=1&pageNo=1",
+    "old_law_2010": "https://www.mhlw.go.jp/web/t_doc?dataId=82ab1277&dataType=0&pageNo=1",
+    "1994_law": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/12919940331018.htm"
+  },
+  "coverage": {
+    "from_month": "1972-01",
+    "as_of_month": "2026-12",
+    "scope": "日本国内の通常の個人養育世帯。全国共通の児童手当・子ども手当・同額特例給付・旧低所得加算。",
+    "calculable_through_month": "2027-03"
+  },
+  "income_policies": {
+    "restricted_no_special": {
+      "ordinary": {
+        "when": "adjusted_income < ordinary_limit",
+        "amount": "standard_or_applicable_low_income_override"
+      },
+      "otherwise": "0_if_confirmed",
+      "threshold_table_status": "incomplete"
+    },
+    "restricted_employee_same_amount_special": {
+      "ordinary": {
+        "when": "adjusted_income < ordinary_limit",
+        "amount": "standard_or_applicable_low_income_override"
+      },
+      "employee_special": {
+        "when": "ordinary_limit <= adjusted_income < employee_special_limit AND insured_employee_or_public_servant",
+        "amount": "same_as_standard_amount",
+        "from_month": "1982-06",
+        "until_month_exclusive": "2010-04"
+      },
+      "otherwise": "0_if_confirmed",
+      "threshold_table_status": "incomplete",
+      "income_year_basis": "Jan-May: year-2; Jun-Dec: year-1",
+      "source_ids": [
+        "1982_special",
+        "1985_law",
+        "1991_notice",
+        "whitepaper2009",
+        "2004"
+      ]
+    },
+    "none": {
+      "amount": "standard",
+      "threshold_table_status": "not_applicable"
+    },
+    "restricted_special_5000": {
+      "ordinary": {
+        "when": "adjusted_income < ordinary_limit",
+        "amount": "standard"
+      },
+      "special": {
+        "when": "adjusted_income >= ordinary_limit",
+        "amount_yen_per_eligible_child": 5000
+      },
+      "threshold_table_status": "incomplete",
+      "source_ids": [
+        "2012_notice"
+      ]
+    },
+    "restricted_special_5000_upper_limit_zero": {
+      "ordinary": {
+        "when": "adjusted_income < ordinary_limit",
+        "amount": "standard"
+      },
+      "special": {
+        "when": "ordinary_limit <= adjusted_income < upper_limit",
+        "amount_yen_per_eligible_child": 5000
+      },
+      "otherwise": "0_if_confirmed",
+      "threshold_table_status": "incomplete",
+      "source_ids": [
+        "2022_law"
+      ]
+    }
+  },
+  "income_threshold_examples": [
+    {
+      "reference": "平成21年版厚生労働白書（平成19年度事業報告掲載）",
+      "from_month": null,
+      "until_month_exclusive": null,
+      "amount_kind": "所得・年収ではない",
+      "household_example": "4人世帯（扶養人数や控除等の条件は別途確認）",
+      "ordinary_limit_yen": 5740000,
+      "employee_special_limit_yen": 6460000,
+      "comparison": "strict_less_than",
+      "use_for_calculation": false,
+      "source_ids": [
+        "whitepaper2009"
+      ]
+    }
+  ],
+  "change_log": [
+    {
+      "version": "0.3.1",
+      "changes": [
+        "ベータ版として公開"
+      ]
+    }
+  ],
+  "validation": {
+    "json_syntax": "passed",
+    "period_continuity": "passed",
+    "source_id_integrity": "passed",
+    "tests": "tests/engine.test.js：手計算ケース17件と、1972年1月〜2000年5月の条文の世帯額式との照合（ランダム4,000世帯×341か月）"
+  }
+}
