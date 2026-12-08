@@ -28,7 +28,7 @@
   <div id="kids"></div>
   <div class="actions"><button class="add" id="add" type="button">＋ 子どもを追加</button><button id="copy" type="button">結果をコピー（TSV）</button><span id="msg" class="mut" role="status" style="font-size:14px"></span></div>
   <textarea id="tsv" readonly aria-label="コピー用の結果（TSV）"></textarea>
-  <p class="privacy mut">入力した生年月日は、この端末のブラウザーの中だけで計算に使います。外部への送信や保存はしません。</p>
+  <p class="privacy mut">入力した生年月日は、この端末のブラウザーの中だけで計算に使い、外部への送信や保存はしません。アクセス数を把握するため、Cookieを使わないアクセス解析（<a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>）で、ページの閲覧状況だけを集計しています。</p>
  </div>
  <div class="res" aria-live="polite">
   <div class="lbl">世帯の受給総額（標準額）</div>
@@ -79,5 +79,6 @@
 <footer class="band"><div class="wrap" id="foot">制度データ：読み込み中</div></footer>
 
 <script type="module" src="js/app.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eca4ef7fb7eb4721b061e42afa7032cd"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
